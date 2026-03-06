@@ -1,0 +1,36 @@
+.container {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -10px;
+    font-size: clamp(6rem, 15vw, 15rem);
+    font-weight: 900;
+    color: rgba(0, 0, 0, 0.02);
+    z-index: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    // Hide on mobile/tablet if it's too distracting
+    @media (max-width: 1024px) {
+      opacity: 0.5;
+      font-size: 8rem;
+    }
+  }
+  .imageWrapper {
+    // Ensures the image doesn't grow infinitely tall on massive monitors
+    max-height: 600px;
+    position: relative;
+
+    // Optional: Add a soft "glow" effect behind the image
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(45deg, rgba(234, 88, 12, 0.1), rgba(29, 78, 216, 0.1));
+      z-index: -1;
+      filter: blur(20px);
+    }
+  }
+}
